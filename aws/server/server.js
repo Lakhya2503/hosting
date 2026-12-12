@@ -4,8 +4,21 @@ import cors from "cors";
 const app = express();
 
 app.use(express.static("public"));
-app.use(express.json());
-app.use(cors());
+app.use(express.json({ extended: true, limit: "40kb" }));
+app.use(express.urlencoded({ extended: true, limit: "20kb" }));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      "http://localhost:3000",
+    ],
+    credentials: true,
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
 
 app.get("/api/message", (req, res) => {
   res.json({
@@ -16,5 +29,5 @@ app.get("/api/message", (req, res) => {
 const PORT = 5000;
 
 app.listen(PORT, () => {
-  console.log(`⚙️  SERVER IS RUNING ON AT https://localhost:${PORT}`);
+  console.log(`⚙️  SERVER IS RUNING ON AT http://localhost:${PORT}`);
 });
