@@ -12,6 +12,7 @@ app.use(
       "http://localhost:5173",
       "http://localhost:5174",
       "http://localhost:3000",
+      "http://16.179.54.123:5174"
     ],
     credentials: true,
     methods: ["GET", "POST"],
